@@ -230,8 +230,7 @@ ret.js will throw errors if given a string with an invalid regular expression. A
 * Range out of order in character class. A range inside `[...]` has a start character code greater than its end character code. Example: `/[z-a]/`
 * Numbers out of order in quantifier. A `{n,m}` quantifier has a minimum greater than its maximum. Example: `/a{3,1}/`
 * Invalid escape. In `u` mode, an escape is disallowed or malformed and has no more specific error, or a decimal backreference has no corresponding capture group. Examples include `/\a/u`, `/\x4/u`, `/[\8]/u`, and `/\2(a)/u`.
-* Invalid decimal escape. In `u` mode, `\0` is followed by a decimal digit outside a character class, as in `/\01/u`.
-* Invalid class escape. In a character class in `u` mode, `\0` is followed by a decimal digit or a backslash is followed by a digit from `1` through `7`, as in `/[\01]/u` and `/[\1]/u`.
+* Invalid decimal escape. In `u` mode, `\0` is followed by a decimal digit, or, in a character class, a backslash is followed by a digit from `1` through `7`. Examples include `/\01/u`, `/[\01]/u`, and `/[\1]/u`.
 * Invalid Unicode escape. In `u` or `v` mode, a brace-enclosed `\u{...}` escape is malformed or exceeds `0x10FFFF`. In `u` mode, this also applies when an unbraced `\u` is followed by fewer than four hex digits or `\c` is followed by no ASCII letter. Examples include `/\u{110000}/u`, `/\u123/u`, and `/[\c]/u`.
 * Invalid named reference / Invalid named capture referenced. Outside a class, `\k` lacks `<` or names a group that does not exist, in `u` mode or when the pattern has a named group. Malformed names use the capture group name errors. Examples: `/\k/u`, `/(?<a>a)\k<b>/u`
 * Invalid property name. In `u` or `v` mode, `\p` and `\P` require a brace-enclosed property value or `Name=Value` pair. Example: `/\p{Script=}/u`

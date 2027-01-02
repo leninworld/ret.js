@@ -150,13 +150,12 @@ const isLowSurrogate = (code: number): boolean => code >= 0xDC00 && code <= 0xDF
 const readEscapedChar = (
   str: string,
   slashIndex: number,
-  inClass: boolean,
   unicodeMode: UnicodeMode,
 ): MaybeReadResult<number> => {
   // Octal escapes like `\0`, `\033`, or `\12` inside a class.
   if (isOctalCode(str.charCodeAt(slashIndex + 1))) {
     if (unicodeMode === 'u' && (str[slashIndex + 1] !== '0' || isDigitCode(str.charCodeAt(slashIndex + 2)))) {
-      throw columnError(str, inClass ? 'Invalid class escape' : 'Invalid decimal escape', slashIndex);
+      throw columnError(str, 'Invalid decimal escape', slashIndex);
     }
     return readOctal(str, slashIndex + 1);
   }
@@ -340,7 +339,7 @@ function readEscapedToken(
     throw columnError(str, 'Invalid Unicode escape', slashIndex);
   }
 
-  const decoded = readEscapedChar(str, slashIndex, inClass, unicodeMode);
+  const decoded = readEscapedChar(str, slashIndex, unicodeMode);
   if (unicodeMode === 'u' && !decoded && !isUnicodeIdentityEscape(escapedType, inClass)) {
     throw columnError(str, escapedType === 'u' ? 'Invalid Unicode escape' : 'Invalid escape', slashIndex);
   }
